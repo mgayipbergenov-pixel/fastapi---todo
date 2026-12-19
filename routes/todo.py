@@ -15,6 +15,10 @@ def create_todo(todo: TodoCreate, db: Session = Depends(get_db)):
     todo = TodoDB.create(db, **todo.model_dump())
     return todo
 
+@router.get("/done", response_model=List[Todo], status_code=status.HTTP_200_OK)
+def done_todo(db: Session = Depends(get_db)):
+    todos = TodoDB.all(db)
+    return [todo for todo in todos if todo.done]
 
 @router.get("/{todo_id}", response_model=Todo, summary="Get a todo")
 def read_todo(todo_id: int, db: Session = Depends(get_db)):
