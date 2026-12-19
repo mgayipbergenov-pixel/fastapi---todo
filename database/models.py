@@ -8,4 +8,5 @@ class Todo(Base):
     title: str = Column(String, index = True)
     description: str = Column(String, nullable = True)
     done = Column(Boolean, default = False)
+    priority = Column(String, default = "medium")
 

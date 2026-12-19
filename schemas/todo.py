@@ -5,6 +5,7 @@ class TodoBase(BaseModel):
     title: str
     description: str | None = None
     done: bool = False
+    priority : str = "medium"
 
 class TodoCreate(TodoBase):
     pass
